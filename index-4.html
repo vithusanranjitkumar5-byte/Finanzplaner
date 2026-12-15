@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanz-, Auslandssemester- &amp; Urlaubsplaner</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-text: #134e4a;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    /* Global 4-Card KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .kpi-card.kpi-uni::before {
+      background: var(--accent);
+    }
+
+    .kpi-card.kpi-trip::before {
+      background: var(--amber);
+    }
+
+    .kpi-card.kpi-buffer::before {
+      background: var(--success);
+    }
+
+    .kpi-card.kpi-buffer.negative::before {
+      background: var(--danger);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.79rem;
+      color: var(--text-light);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: var(--success-soft);
+      color: #166534;
+    }
+
+    .badge-red {
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: #1e40af;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .badge-teal {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 190px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* Quick Father Support Box */
+    .father-banner {
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .father-banner-info h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 2px;
+    }
+
+    .father-banner-info p {
+      font-size: 0.81rem;
+      color: #166534;
+    }
+
+    .father-banner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Forms & Inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .table-input {
+      width: 105px;
+      text-align: right;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+
+    .table-input.deduction {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
+    .table-input.father-deduction {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #14532d;
+    }
+
+    .papa-cell-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .sign-btn {
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .sign-btn:hover {
+      background: var(--border);
+    }
+
+    .sign-btn.is-neg {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .sign-btn.is-pos {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row {
+      background: #f0fdfa;
+    }
+
+    tr.total-row td {
+      background: var(--surface-alt);
+      font-weight: 800;
+      border-top: 2px solid var(--border-strong);
+    }
+
+    /* Stacked Funding Bar */
+    .funding-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .stacked-bar {
+      height: 22px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-bafoeg {
+      background: #0d9488;
+    }
+
+    .seg-father {
+      background: #2563eb;
+    }
+
+    .seg-self {
+      background: #f59e0b;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Grid layouts for forms */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    /* Trip list cards */
+    .trip-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .trip-item.excluded {
+      opacity: 0.65;
+      background: var(--surface-alt);
+    }
+
+    .trip-main h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trip-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .trip-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trip-cost {
+      text-align: right;
+      margin-right: 4px;
+    }
+
+    .trip-cost strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .trip-cost span {
+      font-size: 0.76rem;
+      color: var(--text-light);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">€</div>
+      <div>
+        <h1>Finanz-, Auslandssemester- &amp; Urlaubsplaner</h1>
+        <p>Vermögensübersicht, HUFS-Finanzierung (inkl. BAföG &amp; Zuschuss Vater) &amp; Reisebudget</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="exportBackup()">⬇ JSON-Backup</button>
+      <label class="btn" style="cursor:pointer;">
+        ⬆ JSON-Import
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+      </label>
+      <button class="btn btn-danger-outline" onclick="resetDefaults()">↺ Standardwerte</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Global 4-Card KPI Bar -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Aktuelles Vermögen</div>
+      <div class="kpi-value" id="kpiWealth">15.750,00 €</div>
+      <div class="kpi-sub" id="kpiWealthSub">Stand: 21.12.2026</div>
+    </div>
+
+    <div class="kpi-card kpi-uni">
+      <div class="kpi-label">Eigenanteil Auslandssemester</div>
+      <div class="kpi-value" id="kpiUniNet">7.715,00 €</div>
+      <div class="kpi-sub" id="kpiUniSub">Hankuk University (HUFS)</div>
+    </div>
+
+    <div class="kpi-card kpi-trip">
+      <div class="kpi-label">Eingeplante Urlaube</div>
+      <div class="kpi-value" id="kpiTrips">544,50 €</div>
+      <div class="kpi-sub" id="kpiTripsSub">1 aktiver Trip eingerechnet</div>
+    </div>
+
+    <div class="kpi-card kpi-buffer" id="kpiBufferCard">
+      <div class="kpi-label">Freier Rest-Puffer</div>
+      <div class="kpi-value" id="kpiBuffer">7.490,50 €</div>
+      <div class="kpi-sub" id="kpiBufferSub">Nach Auslandssemester &amp; Urlauben</div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-ausland" onclick="switchTab('tab-ausland')">
+      🎓 1. Auslandssemester-Vergleich
+    </button>
+    <button class="tab-btn" data-tab="tab-wealth" onclick="switchTab('tab-wealth')">
+      💰 2. Vermögen &amp; Konten (Gehalt)
+    </button>
+    <button class="tab-btn" data-tab="tab-trips" onclick="switchTab('tab-trips')">
+      ✈️ 3. Urlaubsrechner &amp; Trips
+    </button>
+  </nav>
+
+  <!-- TAB 1: AUSLANDSSEMESTER -->
+  <section id="tab-ausland" class="tab-panel active">
+    <div class="father-banner">
+      <div class="father-banner-info">
+        <h3>👨‍👦 Zuschuss vom Vater im Auslandssemester</h3>
+        <p>Trage den Betrag ein, den dein Vater beisteuert – entweder für alle Unis auf einmal oder individuell in der Tabelle.</p>
+      </div>
+      <div class="father-banner-controls">
+        <input type="number" id="bulkFatherInput" step="50" min="0" placeholder="z. B. 2500" style="width:140px;" />
+        <button class="btn btn-primary" onclick="applyFatherSupportToAll()">Für alle Unis übernehmen</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Kostenvergleich &amp; Finanzierung der Ziel-Universitäten</div>
+          <div class="card-subtitle">Alle Beträge in EUR direkt bearbeitbar • Aktive Ziel-Uni fließt oben in den Rest-Puffer ein</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Aktive Ziel-Uni:</label>
+          <select id="activeUniSelect" onchange="selectActiveUni(this.value)"></select>
+          <button class="btn btn-sm" onclick="toggleNewUniForm()">+ Neue Uni</button>
+        </div>
+      </div>
+
+      <!-- Add University Form -->
+      <div id="newUniBox" style="display:none; background:var(--surface-alt); padding:14px; border-radius:8px; margin-bottom:14px; border:1px solid var(--border);">
+        <div style="font-weight:700; font-size:0.88rem; margin-bottom:10px;">Neue Universität hinzufügen</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Name der Universität</label>
+            <input type="text" id="newUniName" placeholder="z. B. Yonsei University" />
+          </div>
+          <div class="field">
+            <label>Studiengebühren (€)</label>
+            <input type="number" id="newUniTuition" value="0" min="0" />
+          </div>
+          <div class="field">
+            <label>Haus / Hotel (€)</label>
+            <input type="number" id="newUniHousing" value="4500" min="0" />
+          </div>
+          <div class="field">
+            <label>Essen (€)</label>
+            <input type="number" id="newUniFood" value="3000" min="0" />
+          </div>
+          <div class="field">
+            <label>Flug (€)</label>
+            <input type="number" id="newUniFlight" value="950" min="0" />
+          </div>
+          <div class="field">
+            <label>Sonstige (€)</label>
+            <input type="number" id="newUniOther" value="1500" min="0" />
+          </div>
+          <div class="field">
+            <label>Auslands-BAföG (€)</label>
+            <input type="number" id="newUniBafoeg" value="0" min="0" />
+          </div>
+          <div class="field">
+            <label>Zuschuss Vater (€)</label>
+            <input type="number" id="newUniFather" value="0" min="0" />
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="addUniversity()">Universität speichern</button>
+          <button class="btn btn-sm" onclick="toggleNewUniForm()">Abbrechen</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kostenpunkt / Position</th>
+              <th id="uniHeadersRow"></th>
+            </tr>
+          </thead>
+          <tbody id="uniComparisonBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Stacked Funding Breakdown for Active Uni -->
+      <div class="funding-box" id="uniFundingSummary"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VERMÖGEN & KONTEN -->
+  <section id="tab-wealth" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Konten &amp; Vermögensstichtage (Gehalt.xlsx)</div>
+          <div class="card-subtitle">Klicke auf einen Betrag, um ihn anzupassen (über +/− bei „Papa“ Vorzeichen wechseln)</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="toggleNewSnapshotForm()">+ Stichtag</button>
+          <button type="button" class="btn btn-sm" onclick="addWealthCategory()">+ Konto</button>
+        </div>
+      </div>
+
+      <div id="newSnapshotBox" style="display:none; background:var(--surface-alt); padding:12px 14px; border-radius:8px; margin-bottom:14px; border:1px solid var(--border-strong);">
+        <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px;">
+            <div class="field">
+              <label for="newSnapshotDateInput">Datum des neuen Stichtags</label>
+              <input type="date" id="newSnapshotDateInput" />
+            </div>
+            <label class="checkbox-row" style="padding-bottom:6px;">
+              <input type="checkbox" id="newSnapshotCopyLast" checked />
+              Kontostände vom letzten Stichtag übernehmen
+            </label>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="confirmAddSnapshot()">Stichtag anlegen</button>
+            <button type="button" class="btn btn-sm" onclick="toggleNewSnapshotForm()">Abbrechen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="wealthTableWrap">
+        <table id="wealthTable"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Vermögensentwicklung &amp; Struktur</div>
+          <div class="card-subtitle">Verlauf über alle erfassten Stichtage</div>
+        </div>
+      </div>
+      <div id="wealthChartWrap" style="width:100%; overflow:visible;"></div>
+      <div id="wealthBreakdown" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: URLAUBSRECHNER & TRIPS -->
+  <section id="tab-trips" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="tripFormTitle">Neuen Urlaub berechnen &amp; planen</div>
+            <div class="card-subtitle">Tagessätze, Kostenteilung, Puffer und Meilenabzug flexibel kombinieren</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="applyTripPreset('weekend')">Wochenende</button>
+            <button class="btn btn-sm" onclick="applyTripPreset('europe')">Europa 5T</button>
+            <button class="btn btn-sm" onclick="applyTripPreset('asia')">Asien 14T</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="editTripId" value="" />
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label>Reiseziel / Titel</label>
+            <input type="text" id="tripName" placeholder="z. B. Sri Lanka Rundreise / Seoul Weekend" />
+          </div>
+          <div class="field">
+            <label>Zeitraum</label>
+            <input type="text" id="tripDate" placeholder="z. B. Mai 2027" />
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="tripStatus">
+              <option value="Idee">Idee</option>
+              <option value="Geplant" selected>Geplant</option>
+              <option value="Gebucht">Gebucht</option>
+              <option value="Abgeschlossen">Abgeschlossen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tage</label>
+            <input type="number" id="tripDays" value="5" min="1" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Nächte</label>
+            <input type="number" id="tripNights" value="4" min="0" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Personen (für Teilung)</label>
+            <input type="number" id="tripPersons" value="1" min="1" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Flug / Zug (dein Anteil €)</label>
+            <input type="number" id="tripTransportMain" value="250" min="0" step="10" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Unterkunft (€)</label>
+            <input type="number" id="tripHotelInput" value="90" min="0" step="5" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Unterkunft-Modus</label>
+            <select id="tripHotelMode" onchange="updateLiveTripPreview()">
+              <option value="per_night" selected>Pro Nacht</option>
+              <option value="total">Gesamtbetrag</option>
+            </select>
+            <label class="checkbox-row">
+              <input type="checkbox" id="tripShareHotel" checked onchange="updateLiveTripPreview()" />
+              Durch Personen teilen
+            </label>
+          </div>
+          <div class="field">
+            <label>Verpflegung (€)</label>
+            <input type="number" id="tripFoodInput" value="40" min="0" step="5" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Verpflegungs-Modus</label>
+            <select id="tripFoodMode" onchange="updateLiveTripPreview()">
+              <option value="per_day" selected>Pro Tag</option>
+              <option value="total">Gesamtbetrag</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Mobilität vor Ort (€)</label>
+            <input type="number" id="tripLocalTransport" value="40" min="0" step="5" oninput="updateLiveTripPreview()" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="tripShareLocal" onchange="updateLiveTripPreview()" />
+              Durch Personen teilen
+            </label>
+          </div>
+          <div class="field">
+            <label>Aktivitäten &amp; Eintritt (€)</label>
+            <input type="number" id="tripActivities" value="70" min="0" step="10" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Shopping &amp; Extras (€)</label>
+            <input type="number" id="tripShopping" value="80" min="0" step="10" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Sicherheits-Puffer (%)</label>
+            <input type="number" id="tripBufferPct" value="10" min="0" max="100" step="5" oninput="updateLiveTripPreview()" />
+          </div>
+          <div class="field">
+            <label>Meilen-/Punkte-Ersparnis (€)</label>
+            <input type="number" id="tripMilesDiscount" value="0" min="0" step="10" oninput="updateLiveTripPreview()" />
+          </div>
+        </div>
+
+        <label class="checkbox-row" style="margin-top:12px;">
+          <input type="checkbox" id="tripIncluded" checked />
+          Diesen Urlaub oben in den freien Rest-Puffer einrechnen
+        </label>
+
+        <div id="liveTripPreview" style="margin-top:14px; padding:12px 14px; background:var(--surface-alt); border-radius:8px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"></div>
+
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveTripBtn" onclick="saveTrip()">Trip speichern</button>
+          <button class="btn" id="cancelEditTripBtn" style="display:none;" onclick="resetTripForm()">Abbrechen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Gespeicherte Urlaube &amp; Trips</div>
+            <div class="card-subtitle">Aktiviere oder deaktiviere einzelne Reisen für die Puffer-Berechnung</div>
+          </div>
+        </div>
+        <div id="tripsList"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">Gespeichert</div>
+
+<script>
+  const STORAGE_KEY = "vithusan_finanz_ausland_urlaub_v2";
+
+  const DEFAULT_STATE = {
+    wealthCategories: [
+      { id: "bank", label: "Bank", group: "liquid", removable: false },
+      { id: "trade", label: "Trade", group: "invest", removable: false },
+      { id: "invest", label: "Invest", group: "invest", removable: false },
+      { id: "bar", label: "Bar", group: "liquid", removable: false },
+      { id: "papa", label: "Papa", group: "other", removable: false }
+    ],
+    snapshots: [
+      {
+        id: "snap_1",
+        date: "2026-10-10",
+        values: { bank: 9200, trade: 1500, invest: 4500, bar: 30, papa: 88 }
+      },
+      {
+        id: "snap_2",
+        date: "2026-11-27",
+        values: { bank: 9750, trade: 1850, invest: 4400, bar: 40, papa: -546.5 }
+      },
+      {
+        id: "snap_3",
+        date: "2026-12-21",
+        values: { bank: 9500, trade: 1800, invest: 4450, bar: 0, papa: 0 }
+      }
+    ],
+    universities: [
+      {
+        id: "uni_shanghai",
+        name: "China Shanghai Xi'an Liverpool University",
+        tuition: 6000,
+        housing: 5000,
+        food: 3500,
+        flight: 1000,
+        other: 2000,
+        bafoeg: 6000,
+        fatherSupport: 0,
+        removable: false
+      },
+      {
+        id: "uni_peking",
+        name: "UIBE Peking",
+        tuition: 0,
+        housing: 4000,
+        food: 3000,
+        flight: 1000,
+        other: 1500,
+        bafoeg: 0,
+        fatherSupport: 0,
+        removable: false
+      },
+      {
+        id: "uni_hufs",
+        name: "Hankuk University (HUFS)",
+        tuition: 3011,
+        housing: 5000,
+        food: 3000,
+        flight: 900,
+        other: 1500,
+        bafoeg: 5696,
+        fatherSupport: 0,
+        removable: false
+      }
+    ],
+    selectedUniId: "uni_hufs",
+    trips: [
+      {
+        id: "trip_demo_1",
+        name: "Kurztrip Barcelona (Beispiel)",
+        date: "Frühjahr 2027",
+        days: 4,
+        nights: 3,
+        persons: 1,
+        transportMain: 180,
+        hotelMode: "per_night",
+        hotelInput: 95,
+        shareHotel: true,
+        foodMode: "per_day",
+        foodInput: 45,
+        localTransport: 35,
+        shareLocal: false,
+        activities: 60,
+        shopping: 70,
+        bufferPct: 10,
+        milesDiscount: 0,
+        status: "Geplant",
+        included: true
+      }
+    ]
+  };
+
+  function cloneDefault() {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
+  function migrateState(raw) {
+    const base = cloneDefault();
+    if (!raw || typeof raw !== "object") return base;
+    if (Array.isArray(raw.wealthCategories)) base.wealthCategories = raw.wealthCategories;
+    if (Array.isArray(raw.snapshots)) base.snapshots = raw.snapshots;
+    if (Array.isArray(raw.universities)) {
+      base.universities = raw.universities.map(u => ({
+        ...u,
+        fatherSupport: typeof u.fatherSupport === "number" ? u.fatherSupport : 0
+      }));
+    }
+    if (raw.selectedUniId) base.selectedUniId = raw.selectedUniId;
+    if (Array.isArray(raw.trips)) base.trips = raw.trips;
+    return base;
+  }
+
+  let state = (() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? migrateState(JSON.parse(saved)) : cloneDefault();
+    } catch (e) {
+      return cloneDefault();
+    }
+  })();
+
+  function saveState(notify = false) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    if (notify) showToast("Änderungen gespeichert");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function fmtEUR(val) {
+    const num = Number(val) || 0;
+    return num.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  }
+
+  function fmtDateDE(iso) {
+    if (!iso || !iso.includes("-")) return iso || "";
+    const [y, m, d] = iso.split("-");
+    return `${d}.${m}.${y}`;
+  }
+
+  function calcSnapshotTotal(snap) {
+    return state.wealthCategories.reduce((sum, cat) => {
+      return sum + (Number(snap.values?.[cat.id]) || 0);
+    }, 0);
+  }
+
+  function calcUniGross(u) {
+    return (Number(u.tuition) || 0) +
+           (Number(u.housing) || 0) +
+           (Number(u.food) || 0) +
+           (Number(u.flight) || 0) +
+           (Number(u.other) || 0);
+  }
+
+  function calcUniNet(u) {
+    const gross = calcUniGross(u);
+    const bafoeg = Number(u.bafoeg) || 0;
+    const father = Number(u.fatherSupport) || 0;
+    return Math.max(0, gross - bafoeg - father);
+  }
+
+  function calcTripTotal(t) {
+    const persons = Math.max(1, Number(t.persons) || 1);
+    const days = Math.max(1, Number(t.days) || 1);
+    const nights = Math.max(0, Number(t.nights) || 0);
+
+    const transportMain = Number(t.transportMain) || 0;
+    const hotelRaw = t.hotelMode === "per_night" ? (Number(t.hotelInput) || 0) * nights : (Number(t.hotelInput) || 0);
+    const hotelShare = t.shareHotel ? hotelRaw / persons : hotelRaw;
+
+    const foodTotal = t.foodMode === "per_day" ? (Number(t.foodInput) || 0) * days : (Number(t.foodInput) || 0);
+    const localRaw = Number(t.localTransport) || 0;
+    const localShare = t.shareLocal ? localRaw / persons : localRaw;
+
+    const activities = Number(t.activities) || 0;
+    const shopping = Number(t.shopping) || 0;
+
+    const subtotal = transportMain + hotelShare + foodTotal + localShare + activities + shopping;
+    const buffer = subtotal * ((Number(t.bufferPct) || 0) / 100);
+    const miles = Number(t.milesDiscount) || 0;
+    return Math.max(0, subtotal + buffer - miles);
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === tabId);
+    });
+  }
+
+  /* Render Global KPI Bar */
+  function renderKPIs() {
+    const snaps = state.snapshots;
+    const latestSnap = snaps[snaps.length - 1];
+    const prevSnap = snaps.length > 1 ? snaps[snaps.length - 2] : null;
+
+    const wealth = latestSnap ? calcSnapshotTotal(latestSnap) : 0;
+    document.getElementById("kpiWealth").textContent = fmtEUR(wealth);
+
+    if (latestSnap) {
+      let subHtml = `Stand: ${fmtDateDE(latestSnap.date)}`;
+      if (prevSnap) {
+        const diff = wealth - calcSnapshotTotal(prevSnap);
+        const cls = diff >= 0 ? "badge-green" : "badge-red";
+        const sign = diff >= 0 ? "+" : "";
+        subHtml += ` <span class="badge ${cls}">${sign}${fmtEUR(diff)}</span>`;
+      }
+      document.getElementById("kpiWealthSub").innerHTML = subHtml;
+    } else {
+      document.getElementById("kpiWealthSub").textContent = "Kein Stichtag vorhanden";
+    }
+
+    const activeUni = state.universities.find(u => u.id === state.selectedUniId) || state.universities[0];
+    const uniNet = activeUni ? calcUniNet(activeUni) : 0;
+    document.getElementById("kpiUniNet").textContent = fmtEUR(uniNet);
+    document.getElementById("kpiUniSub").textContent = activeUni ? activeUni.name : "Keine Uni gewählt";
+
+    const includedTrips = state.trips.filter(t => t.included);
+    const tripsSum = includedTrips.reduce((s, t) => s + calcTripTotal(t), 0);
+    document.getElementById("kpiTrips").textContent = fmtEUR(tripsSum);
+    document.getElementById("kpiTripsSub").textContent = `${includedTrips.length} aktive${includedTrips.length === 1 ? "r Trip" : " Trips"} eingerechnet`;
+
+    const buffer = wealth - uniNet - tripsSum;
+    document.getElementById("kpiBuffer").textContent = fmtEUR(buffer);
+    const bufCard = document.getElementById("kpiBufferCard");
+    if (buffer >= 0) {
+      bufCard.classList.remove("negative");
+      document.getElementById("kpiBufferSub").innerHTML = `<span class="badge badge-green">Gedeckt</span> Nach Ausland &amp; Urlauben`;
+    } else {
+      bufCard.classList.add("negative");
+      document.getElementById("kpiBufferSub").innerHTML = `<span class="badge badge-red">Fehlbetrag</span> Budget anpassen`;
+    }
+  }
+
+  /* TAB 1: AUSLANDSSEMESTER */
+  function renderUniversities() {
+    const select = document.getElementById("activeUniSelect");
+    select.innerHTML = state.universities.map(u =>
+      `<option value="${u.id}" ${u.id === state.selectedUniId ? "selected" : ""}>${u.name}</option>`
+    ).join("");
+
+    const theadRow = document.querySelector("#tab-ausland table thead tr");
+    theadRow.innerHTML = `<th>Position</th>` + state.universities.map(u => {
+      const isSelected = u.id === state.selectedUniId;
+      return `<th class="num" style="min-width:170px;">
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+          <span>${u.name}</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            ${isSelected
+              ? `<span class="badge badge-teal">Aktiv im Puffer</span>`
+              : `<button class="btn btn-sm" onclick="selectActiveUni('${u.id}')">Auswählen</button>`}
+            ${u.removable ? `<button class="btn btn-sm btn-danger-outline" onclick="deleteUniversity('${u.id}')">✕</button>` : ""}
+          </div>
+        </div>
+      </th>`;
+    }).join("");
+
+    const rows = [
+      { key: "tuition", label: "Studiengebühren (€)", type: "cost" },
+      { key: "housing", label: "Haus / Hotel (€)", type: "cost" },
+      { key: "food", label: "Essen (€)", type: "cost" },
+      { key: "flight", label: "Flug (€)", type: "cost" },
+      { key: "other", label: "Sonstige (€)", type: "cost" }
+    ];
+
+    let bodyHtml = rows.map(r => `
+      <tr>
+        <td><strong>${r.label}</strong></td>
+        ${state.universities.map(u => `
+          <td class="num ${u.id === state.selectedUniId ? "highlight-row" : ""}">
+            <input type="number" class="table-input" step="50" min="0"
+              value="${Number(u[r.key]) || 0}"
+              onchange="updateUniField('${u.id}', '${r.key}', this.value)" />
+          </td>
+        `).join("")}
+      </tr>
+    `).join("");
+
+    // Gross Total Row
+    bodyHtml += `
+      <tr class="total-row">
+        <td>Gesamtkosten (Brutto)</td>
+        ${state.universities.map(u => `<td class="num">${fmtEUR(calcUniGross(u))}</td>`).join("")}
+      </tr>
+      <tr>
+        <td><strong style="color:#1e40af;">− Auslands-BAföG (€)</strong></td>
+        ${state.universities.map(u => `
+          <td class="num ${u.id === state.selectedUniId ? "highlight-row" : ""}">
+            <input type="number" class="table-input deduction" step="50" min="0"
+              value="${Number(u.bafoeg) || 0}"
+              onchange="updateUniField('${u.id}', 'bafoeg', this.value)" />
+          </td>
+        `).join("")}
+      </tr>
+      <tr>
+        <td><strong style="color:#166534;">− Zuschuss Vater (€)</strong></td>
+        ${state.universities.map(u => `
+          <td class="num ${u.id === state.selectedUniId ? "highlight-row" : ""}">
+            <input type="number" class="table-input father-deduction" step="50" min="0"
+              value="${Number(u.fatherSupport) || 0}"
+              onchange="updateUniField('${u.id}', 'fatherSupport', this.value)" />
+          </td>
+        `).join("")}
+      </tr>
+      <tr class="total-row">
+        <td>Dein Eigenanteil (Netto)</td>
+        ${state.universities.map(u => `
+          <td class="num" style="color:var(--primary-text); font-size:0.96rem;">
+            ${fmtEUR(calcUniNet(u))}
+          </td>
+        `).join("")}
+      </tr>
+    `;
+
+    document.getElementById("uniComparisonBody").innerHTML = bodyHtml;
+    renderUniFundingSummary();
+  }
+
+  function renderUniFundingSummary() {
+    const u = state.universities.find(x => x.id === state.selectedUniId) || state.universities[0];
+    if (!u) return;
+
+    const gross = calcUniGross(u);
+    const bafoeg = Math.min(gross, Number(u.bafoeg) || 0);
+    const father = Math.min(Math.max(0, gross - bafoeg), Number(u.fatherSupport) || 0);
+    const self = Math.max(0, gross - bafoeg - father);
+
+    const pBafoeg = gross > 0 ? (bafoeg / gross) * 100 : 0;
+    const pFather = gross > 0 ? (father / gross) * 100 : 0;
+    const pSelf = gross > 0 ? (self / gross) * 100 : 0;
+
+    document.getElementById("uniFundingSummary").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>Finanzierungs-Mix für ${u.name} (Gesamt: ${fmtEUR(gross)})</strong>
+        <span class="badge badge-teal">Dein Eigenanteil: ${fmtEUR(self)} (${pSelf.toFixed(1)} %)</span>
+      </div>
+      <div class="stacked-bar">
+        <div class="bar-seg seg-bafoeg" style="width:${pBafoeg}%" title="Auslands-BAföG: ${fmtEUR(bafoeg)}"></div>
+        <div class="bar-seg seg-father" style="width:${pFather}%" title="Zuschuss Vater: ${fmtEUR(father)}"></div>
+        <div class="bar-seg seg-self" style="width:${pSelf}%" title="Eigenanteil: ${fmtEUR(self)}"></div>
+      </div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="dot" style="background:#0d9488;"></span>Auslands-BAföG: ${fmtEUR(bafoeg)} (${pBafoeg.toFixed(1)} %)</span>
+        <span class="legend-item"><span class="dot" style="background:#2563eb;"></span>Zuschuss Vater: ${fmtEUR(father)} (${pFather.toFixed(1)} %)</span>
+        <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span>Eigenanteil aus Ersparnissen: ${fmtEUR(self)} (${pSelf.toFixed(1)} %)</span>
+      </div>
+    `;
+  }
+
+  function updateUniField(uniId, key, val) {
+    const u = state.universities.find(x => x.id === uniId);
+    if (!u) return;
+    u[key] = Math.max(0, Number(val) || 0);
+    saveState(true);
+    renderAll();
+  }
+
+  function applyFatherSupportToAll() {
+    const val = Math.max(0, Number(document.getElementById("bulkFatherInput").value) || 0);
+    state.universities.forEach(u => {
+      u.fatherSupport = val;
+    });
+    saveState(true);
+    renderAll();
+  }
+
+  function selectActiveUni(uniId) {
+    state.selectedUniId = uniId;
+    saveState(true);
+    renderAll();
+  }
+
+  function toggleNewUniForm() {
+    const box = document.getElementById("newUniBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function addUniversity() {
+    const name = document.getElementById("newUniName").value.trim();
+    if (!name) {
+      alert("Bitte einen Universitätsnamen eingeben.");
+      return;
+    }
+    const id = "uni_" + Date.now();
+    state.universities.push({
+      id,
+      name,
+      tuition: Math.max(0, Number(document.getElementById("newUniTuition").value) || 0),
+      housing: Math.max(0, Number(document.getElementById("newUniHousing").value) || 0),
+      food: Math.max(0, Number(document.getElementById("newUniFood").value) || 0),
+      flight: Math.max(0, Number(document.getElementById("newUniFlight").value) || 0),
+      other: Math.max(0, Number(document.getElementById("newUniOther").value) || 0),
+      bafoeg: Math.max(0, Number(document.getElementById("newUniBafoeg").value) || 0),
+      fatherSupport: Math.max(0, Number(document.getElementById("newUniFather").value) || 0),
+      removable: true
+    });
+    state.selectedUniId = id;
+    document.getElementById("newUniName").value = "";
+    toggleNewUniForm();
+    saveState(true);
+    renderAll();
+  }
+
+  function deleteUniversity(uniId) {
+    state.universities = state.universities.filter(u => u.id !== uniId);
+    if (state.selectedUniId === uniId && state.universities.length > 0) {
+      state.selectedUniId = state.universities[0].id;
+    }
+    saveState(true);
+    renderAll();
+  }
+
+  /* TAB 2: VERMÖGEN & KONTEN */
+  function renderWealth() {
+    const snaps = state.snapshots;
+    const table = document.getElementById("wealthTable");
+
+    let headHtml = `<thead><tr><th>Konto / Position</th>`;
+    snaps.forEach(s => {
+      const isNew = s.id === highlightedSnapshotId;
+      headHtml += `<th class="num" style="${isNew ? "background:#ccfbf1;" : ""}">
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+          ${isNew ? `<span class="badge badge-teal">Neu</span>` : ""}
+          <input type="date" value="${s.date}" style="padding:3px 6px; font-size:0.78rem;"
+            onchange="updateSnapshotDate('${s.id}', this.value)" />
+          ${snaps.length > 1 ? `<button type="button" class="btn btn-sm btn-danger-outline" onclick="deleteSnapshot('${s.id}')">Löschen</button>` : ""}
+        </div>
+      </th>`;
+    });
+    headHtml += `</tr></thead>`;
+
+    let bodyHtml = `<tbody>`;
+    state.wealthCategories.forEach(cat => {
+      bodyHtml += `<tr>
+        <td>
+          <strong>${cat.label}</strong>
+          ${cat.removable ? ` <button class="btn btn-sm btn-danger-outline" onclick="deleteWealthCategory('${cat.id}')">✕</button>` : ""}
+        </td>
+        ${snaps.map(s => {
+          const val = Number(s.values?.[cat.id]) || 0;
+          if (cat.id === "papa") {
+            const signClass = val < 0 ? "is-neg" : (val > 0 ? "is-pos" : "");
+            const signLabel = val < 0 ? "−" : "+";
+            return `
+              <td class="num">
+                <div class="papa-cell-wrap">
+                  <button type="button" class="sign-btn ${signClass}" title="Vorzeichen wechseln (+ / −)"
+                    onclick="toggleSnapshotSign('${s.id}', '${cat.id}')">${signLabel}</button>
+                  <input type="number" class="table-input" step="any"
+                    value="${val}"
+                    onchange="updateSnapshotValue('${s.id}', '${cat.id}', this.value)" />
+                </div>
+              </td>
+            `;
+          }
+          return `
+            <td class="num">
+              <input type="number" class="table-input" step="any"
+                value="${val}"
+                onchange="updateSnapshotValue('${s.id}', '${cat.id}', this.value)" />
+            </td>
+          `;
+        }).join("")}
+      </tr>`;
+    });
+
+    bodyHtml += `<tr class="total-row">
+      <td>Gesamtvermögen</td>
+      ${snaps.map(s => `<td class="num" style="color:var(--primary-text);">${fmtEUR(calcSnapshotTotal(s))}</td>`).join("")}
+    </tr></tbody>`;
+
+    table.innerHTML = headHtml + bodyHtml;
+    renderWealthChart(snaps);
+  }
+
+  function renderWealthChart(snaps) {
+    const wrap = document.getElementById("wealthChartWrap");
+    if (snaps.length === 0) {
+      wrap.innerHTML = "<p>Keine Stichtage vorhanden.</p>";
+      return;
+    }
+
+    const totals = snaps.map(s => calcSnapshotTotal(s));
+    const minVal = Math.min(...totals) * 0.96;
+    const maxVal = Math.max(...totals) * 1.03 || 1000;
+    const range = Math.max(100, maxVal - minVal);
+
+    const w = 860;
+    const h = 230;
+    const padL = 68;
+    const padR = 68;
+    const padT = 32;
+    const padB = 36;
+    const innerW = w - padL - padR;
+    const innerH = h - padT - padB;
+
+    const points = snaps.map((s, idx) => {
+      const x = snaps.length === 1 ? w / 2 : padL + (idx / (snaps.length - 1)) * innerW;
+      const y = padT + innerH - ((totals[idx] - minVal) / range) * innerH;
+      const anchor = snaps.length === 1 ? "middle" : (idx === 0 ? "start" : (idx === snaps.length - 1 ? "end" : "middle"));
+      return { x, y, val: totals[idx], date: fmtDateDE(s.date), anchor };
+    });
+
+    const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+    const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(padT + innerH).toFixed(1)} L ${points[0].x.toFixed(1)} ${(padT + innerH).toFixed(1)} Z`;
+
+    const svg = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-height:250px; height:auto; display:block; overflow:visible;">
+        <defs>
+          <linearGradient id="wealthGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="#cbd5e1" stroke-width="1"/>
+        ${points.length > 1 ? `<path d="${areaPath}" fill="url(#wealthGrad)"/>` : ""}
+        ${points.length > 1 ? `<path d="${linePath}" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>` : ""}
+        ${points.map(p => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="${p.anchor}" font-size="13" font-weight="700" fill="#0f172a">${fmtEUR(p.val)}</text>
+          <text x="${p.x.toFixed(1)}" y="${(h - 10).toFixed(1)}" text-anchor="${p.anchor}" font-size="12" fill="#475569">${p.date}</text>
+        `).join("")}
+      </svg>
+    `;
+    wrap.innerHTML = svg;
+
+    // Breakdown of latest snapshot
+    const latest = snaps[snaps.length - 1];
+    let liquid = 0, invest = 0, other = 0;
+    state.wealthCategories.forEach(c => {
+      const v = Number(latest.values?.[c.id]) || 0;
+      if (c.group === "liquid") liquid += v;
+      else if (c.group === "invest") invest += v;
+      else other += v;
+    });
+
+    document.getElementById("wealthBreakdown").innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+        <div style="background:var(--surface-alt); padding:10px; border-radius:8px;">
+          <div style="font-size:0.75rem; color:var(--text-light); font-weight:600;">Liquide (Bank/Bar)</div>
+          <div style="font-weight:800; font-size:0.95rem;">${fmtEUR(liquid)}</div>
+        </div>
+        <div style="background:var(--surface-alt); padding:10px; border-radius:8px;">
+          <div style="font-size:0.75rem; color:var(--text-light); font-weight:600;">Investiert (Trade/Invest)</div>
+          <div style="font-weight:800; font-size:0.95rem;">${fmtEUR(invest)}</div>
+        </div>
+        <div style="background:var(--surface-alt); padding:10px; border-radius:8px;">
+          <div style="font-size:0.75rem; color:var(--text-light); font-weight:600;">Sonstige (Papa/Offen)</div>
+          <div style="font-weight:800; font-size:0.95rem;">${fmtEUR(other)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateSnapshotValue(snapId, catId, val) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    snap.values[catId] = Number(val) || 0;
+    saveState(true);
+    renderAll();
+  }
+
+  function toggleSnapshotSign(snapId, catId) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    const current = Number(snap.values?.[catId]) || 0;
+    snap.values[catId] = current === 0 ? 0 : -current;
+    saveState(true);
+    renderAll();
+  }
+
+  let highlightedSnapshotId = null;
+
+  function sortSnapshotsChronologically() {
+    state.snapshots.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+  }
+
+  function getSuggestedNextSnapshotDate() {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const maxDate = state.snapshots.reduce((max, s) => (s.date && s.date > max ? s.date : max), "");
+    if (maxDate && maxDate >= today && /^\d{4}-\d{2}-\d{2}$/.test(maxDate)) {
+      const [y, m, d] = maxDate.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + 1));
+      if (!isNaN(dt.getTime())) {
+        return dt.toISOString().slice(0, 10);
+      }
+    }
+    return today;
+  }
+
+  function toggleNewSnapshotForm() {
+    const box = document.getElementById("newSnapshotBox");
+    if (!box) return;
+    const isHidden = box.style.display === "none" || box.style.display === "";
+    if (isHidden) {
+      const dateInput = document.getElementById("newSnapshotDateInput");
+      if (dateInput) dateInput.value = getSuggestedNextSnapshotDate();
+      box.style.display = "block";
+      if (dateInput) dateInput.focus();
+    } else {
+      box.style.display = "none";
+    }
+  }
+
+  function confirmAddSnapshot() {
+    const dateInput = document.getElementById("newSnapshotDateInput");
+    const copyLast = document.getElementById("newSnapshotCopyLast");
+    const chosenDate = (dateInput && dateInput.value) ? dateInput.value : getSuggestedNextSnapshotDate();
+    const shouldCopy = copyLast ? copyLast.checked : true;
+
+    sortSnapshotsChronologically();
+    const last = state.snapshots[state.snapshots.length - 1];
+    const values = {};
+    state.wealthCategories.forEach(c => {
+      values[c.id] = (shouldCopy && last) ? (Number(last.values?.[c.id]) || 0) : 0;
+    });
+
+    const newId = "snap_" + Date.now();
+    state.snapshots.push({
+      id: newId,
+      date: chosenDate,
+      values
+    });
+    sortSnapshotsChronologically();
+    highlightedSnapshotId = newId;
+
+    const box = document.getElementById("newSnapshotBox");
+    if (box) box.style.display = "none";
+
+    saveState(false);
+    renderAll();
+    showToast("Stichtag " + fmtDateDE(chosenDate) + " hinzugefügt");
+
+    const tableWrap = document.getElementById("wealthTableWrap");
+    if (tableWrap) {
+      tableWrap.scrollLeft = tableWrap.scrollWidth;
+    }
+    setTimeout(() => {
+      highlightedSnapshotId = null;
+      renderWealth();
+    }, 2500);
+  }
+
+  function updateSnapshotDate(snapId, newDate) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap || !newDate) return;
+    snap.date = newDate;
+    sortSnapshotsChronologically();
+    saveState(true);
+    renderAll();
+  }
+
+  function deleteSnapshot(snapId) {
+    if (state.snapshots.length <= 1) return;
+    state.snapshots = state.snapshots.filter(s => s.id !== snapId);
+    saveState(true);
+    renderAll();
+  }
+
+  function addWealthCategory() {
+    const label = prompt("Name des neuen Kontos / der Kategorie (z. B. Tagesgeld, Krypto, PayPal):");
+    if (!label || !label.trim()) return;
+    const id = "cat_" + Date.now();
+    state.wealthCategories.push({
+      id,
+      label: label.trim(),
+      group: "other",
+      removable: true
+    });
+    state.snapshots.forEach(s => {
+      s.values[id] = 0;
+    });
+    saveState(true);
+    renderAll();
+  }
+
+  function deleteWealthCategory(catId) {
+    state.wealthCategories = state.wealthCategories.filter(c => c.id !== catId);
+    state.snapshots.forEach(s => delete s.values[catId]);
+    saveState(true);
+    renderAll();
+  }
+
+  /* TAB 3: URLAUBSRECHNER & TRIPS */
+  function readTripForm() {
+    return {
+      name: document.getElementById("tripName").value.trim() || "Unbenannter Trip",
+      date: document.getElementById("tripDate").value.trim() || "2027",
+      status: document.getElementById("tripStatus").value,
+      days: Math.max(1, Number(document.getElementById("tripDays").value) || 1),
+      nights: Math.max(0, Number(document.getElementById("tripNights").value) || 0),
+      persons: Math.max(1, Number(document.getElementById("tripPersons").value) || 1),
+      transportMain: Math.max(0, Number(document.getElementById("tripTransportMain").value) || 0),
+      hotelInput: Math.max(0, Number(document.getElementById("tripHotelInput").value) || 0),
+      hotelMode: document.getElementById("tripHotelMode").value,
+      shareHotel: document.getElementById("tripShareHotel").checked,
+      foodInput: Math.max(0, Number(document.getElementById("tripFoodInput").value) || 0),
+      foodMode: document.getElementById("tripFoodMode").value,
+      localTransport: Math.max(0, Number(document.getElementById("tripLocalTransport").value) || 0),
+      shareLocal: document.getElementById("tripShareLocal").checked,
+      activities: Math.max(0, Number(document.getElementById("tripActivities").value) || 0),
+      shopping: Math.max(0, Number(document.getElementById("tripShopping").value) || 0),
+      bufferPct: Math.max(0, Number(document.getElementById("tripBufferPct").value) || 0),
+      milesDiscount: Math.max(0, Number(document.getElementById("tripMilesDiscount").value) || 0),
+      included: document.getElementById("tripIncluded").checked
+    };
+  }
+
+  function updateLiveTripPreview() {
+    const draft = readTripForm();
+    const total = calcTripTotal(draft);
+    const perDay = total / draft.days;
+    document.getElementById("liveTripPreview").innerHTML = `
+      <div>
+        <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Kalkulierte Gesamtkosten (dein Anteil):</span>
+        <strong style="font-size:1.15rem; color:var(--primary-text); margin-left:6px;">${fmtEUR(total)}</strong>
+      </div>
+      <span class="badge badge-amber">Ø ${fmtEUR(perDay)} / Tag</span>
+    `;
+  }
+
+  function applyTripPreset(type) {
+    if (type === "weekend") {
+      document.getElementById("tripName").value = "Wochenend-Trip";
+      document.getElementById("tripDays").value = 3;
+      document.getElementById("tripNights").value = 2;
+      document.getElementById("tripTransportMain").value = 120;
+      document.getElementById("tripHotelMode").value = "per_night";
+      document.getElementById("tripHotelInput").value = 90;
+      document.getElementById("tripFoodMode").value = "per_day";
+      document.getElementById("tripFoodInput").value = 45;
+      document.getElementById("tripLocalTransport").value = 25;
+      document.getElementById("tripActivities").value = 50;
+      document.getElementById("tripShopping").value = 50;
+      document.getElementById("tripBufferPct").value = 10;
+    } else if (type === "europe") {
+      document.getElementById("tripName").value = "Europa-Städtetrip";
+      document.getElementById("tripDays").value = 5;
+      document.getElementById("tripNights").value = 4;
+      document.getElementById("tripTransportMain").value = 220;
+      document.getElementById("tripHotelMode").value = "per_night";
+      document.getElementById("tripHotelInput").value = 105;
+      document.getElementById("tripFoodMode").value = "per_day";
+      document.getElementById("tripFoodInput").value = 50;
+      document.getElementById("tripLocalTransport").value = 45;
+      document.getElementById("tripActivities").value = 90;
+      document.getElementById("tripShopping").value = 100;
+      document.getElementById("tripBufferPct").value = 10;
+    } else if (type === "asia") {
+      document.getElementById("tripName").value = "Asien-Rundreise (z. B. Sri Lanka / Südostasien)";
+      document.getElementById("tripDays").value = 14;
+      document.getElementById("tripNights").value = 13;
+      document.getElementById("tripTransportMain").value = 780;
+      document.getElementById("tripHotelMode").value = "per_night";
+      document.getElementById("tripHotelInput").value = 55;
+      document.getElementById("tripFoodMode").value = "per_day";
+      document.getElementById("tripFoodInput").value = 25;
+      document.getElementById("tripLocalTransport").value = 140;
+      document.getElementById("tripActivities").value = 180;
+      document.getElementById("tripShopping").value = 150;
+      document.getElementById("tripBufferPct").value = 15;
+    }
+    updateLiveTripPreview();
+  }
+
+  function saveTrip() {
+    const editId = document.getElementById("editTripId").value;
+    const data = readTripForm();
+    if (editId) {
+      const idx = state.trips.findIndex(t => t.id === editId);
+      if (idx !== -1) state.trips[idx] = { id: editId, ...data };
+    } else {
+      state.trips.push({ id: "trip_" + Date.now(), ...data });
+    }
+    resetTripForm();
+    saveState(true);
+    renderAll();
+  }
+
+  function editTrip(tripId) {
+    const t = state.trips.find(x => x.id === tripId);
+    if (!t) return;
+    document.getElementById("editTripId").value = t.id;
+    document.getElementById("tripFormTitle").textContent = "Urlaub bearbeiten: " + t.name;
+    document.getElementById("saveTripBtn").textContent = "Änderungen speichern";
+    document.getElementById("cancelEditTripBtn").style.display = "inline-flex";
+
+    document.getElementById("tripName").value = t.name;
+    document.getElementById("tripDate").value = t.date;
+    document.getElementById("tripStatus").value = t.status;
+    document.getElementById("tripDays").value = t.days;
+    document.getElementById("tripNights").value = t.nights;
+    document.getElementById("tripPersons").value = t.persons;
+    document.getElementById("tripTransportMain").value = t.transportMain;
+    document.getElementById("tripHotelInput").value = t.hotelInput;
+    document.getElementById("tripHotelMode").value = t.hotelMode;
+    document.getElementById("tripShareHotel").checked = !!t.shareHotel;
+    document.getElementById("tripFoodInput").value = t.foodInput;
+    document.getElementById("tripFoodMode").value = t.foodMode;
+    document.getElementById("tripLocalTransport").value = t.localTransport;
+    document.getElementById("tripShareLocal").checked = !!t.shareLocal;
+    document.getElementById("tripActivities").value = t.activities;
+    document.getElementById("tripShopping").value = t.shopping;
+    document.getElementById("tripBufferPct").value = t.bufferPct;
+    document.getElementById("tripMilesDiscount").value = t.milesDiscount;
+    document.getElementById("tripIncluded").checked = !!t.included;
+    updateLiveTripPreview();
+  }
+
+  function resetTripForm() {
+    document.getElementById("editTripId").value = "";
+    document.getElementById("tripFormTitle").textContent = "Neuen Urlaub berechnen & planen";
+    document.getElementById("saveTripBtn").textContent = "Trip speichern";
+    document.getElementById("cancelEditTripBtn").style.display = "none";
+    document.getElementById("tripName").value = "";
+    updateLiveTripPreview();
+  }
+
+  function toggleTripIncluded(tripId) {
+    const t = state.trips.find(x => x.id === tripId);
+    if (!t) return;
+    t.included = !t.included;
+    saveState(true);
+    renderAll();
+  }
+
+  function duplicateTrip(tripId) {
+    const t = state.trips.find(x => x.id === tripId);
+    if (!t) return;
+    state.trips.push({
+      ...JSON.parse(JSON.stringify(t)),
+      id: "trip_" + Date.now(),
+      name: t.name + " (Kopie)"
+    });
+    saveState(true);
+    renderAll();
+  }
+
+  function deleteTrip(tripId) {
+    state.trips = state.trips.filter(t => t.id !== tripId);
+    saveState(true);
+    renderAll();
+  }
+
+  function renderTrips() {
+    const list = document.getElementById("tripsList");
+    if (state.trips.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-light); font-size:0.86rem;">Noch keine Trips gespeichert. Nutze links den Rechner, um deinen nächsten Urlaub anzulegen.</p>`;
+      return;
+    }
+
+    list.innerHTML = state.trips.map(t => {
+      const total = calcTripTotal(t);
+      const perDay = total / Math.max(1, t.days);
+      return `
+        <div class="trip-item ${t.included ? "" : "excluded"}">
+          <div class="trip-main">
+            <h4>
+              ${t.name}
+              <span class="badge badge-blue">${t.status}</span>
+              ${t.included ? `<span class="badge badge-teal">Im Puffer</span>` : `<span class="badge">Pausiert</span>`}
+            </h4>
+            <div class="trip-meta">
+              ${t.date} • ${t.days} Tage / ${t.nights} Nächte • ${t.persons} Pers. • Puffer ${t.bufferPct}%
+              ${t.milesDiscount > 0 ? ` • Meilen-Abzug: −${fmtEUR(t.milesDiscount)}` : ""}
+            </div>
+          </div>
+          <div class="trip-right">
+            <div class="trip-cost">
+              <strong>${fmtEUR(total)}</strong>
+              <span>Ø ${fmtEUR(perDay)} / Tag</span>
+            </div>
+            <button class="btn btn-sm" onclick="toggleTripIncluded('${t.id}')">${t.included ? "Ausblenden" : "Einrechnen"}</button>
+            <button class="btn btn-sm" onclick="editTrip('${t.id}')">Bearbeiten</button>
+            <button class="btn btn-sm" onclick="duplicateTrip('${t.id}')">Kopie</button>
+            <button class="btn btn-sm btn-danger-outline" onclick="deleteTrip('${t.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* Backup & Reset */
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "finanz_ausland_urlaub_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("JSON-Backup heruntergeladen");
+  }
+
+  function importBackup(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        state = migrateState(parsed);
+        saveState(false);
+        renderAll();
+        showToast("Backup erfolgreich importiert");
+      } catch (err) {
+        alert("Ungültige JSON-Datei.");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  function resetDefaults() {
+    if (!confirm("Möchtest du wirklich alle Werte auf die Standarddaten zurücksetzen?")) return;
+    state = cloneDefault();
+    saveState(false);
+    renderAll();
+    showToast("Standardwerte wiederhergestellt");
+  }
+
+  function renderAll() {
+    renderKPIs();
+    renderUniversities();
+    renderWealth();
+    renderTrips();
+    updateLiveTripPreview();
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
