@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanz-, Auslandssemester- &amp; Urlaubsplaner</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-text: #134e4a;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.2);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger-soft {
+      background: #fff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-xs {
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--primary);
+    }
+
+    .kpi-card.kpi-abroad::before {
+      background: var(--blue);
+    }
+
+    .kpi-card.kpi-vacation::before {
+      background: var(--amber);
+    }
+
+    .kpi-card.kpi-buffer::before {
+      background: var(--success);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.79rem;
+      color: var(--text-light);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .pill-green {
+      background: var(--success-soft);
+      color: #166534;
+    }
+
+    .pill-red {
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    .pill-teal {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 720px) {
+      .tabs-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Two-column layout for Vermögen */
+    .wealth-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .wealth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-sub {
+      font-size: 0.81rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 16px 0;
+    }
+
+    /* Snapshot Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      min-width: 165px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stichtag-header-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stichtag-date-btn {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .stichtag-date-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .account-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .del-acc-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .del-acc-btn:hover {
+      background: #fecaca;
+    }
+
+    .val-cell {
+      text-align: center;
+    }
+
+    .val-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sign-toggle-btn {
+      width: 26px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+
+    .sign-toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sign-toggle-btn.is-neg {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .sign-toggle-btn.is-pos {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .amount-input {
+      width: 108px;
+      padding: 6px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .amount-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .amount-input.neg-val {
+      color: var(--danger);
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+
+    .amount-input.pos-papa {
+      color: #166534;
+      border-color: #86efac;
+      background: #f7fef9;
+    }
+
+    .papa-hint {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    tr.total-row td {
+      background: var(--surface-alt);
+      font-weight: 800;
+      font-size: 0.93rem;
+      border-top: 2px solid var(--border);
+    }
+
+    /* Structure Summary Cards */
+    .struct-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .struct-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .struct-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .struct-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .struct-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    /* Forms & Grids for Tabs 1 & 3 */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cost-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.87rem;
+    }
+
+    .cost-row:last-child {
+      border-bottom: none;
+    }
+
+    .cost-row input[type="number"],
+    .cost-row input[type="text"] {
+      width: 120px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .trip-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+
+    .trip-card.active-trip {
+      background: #fff;
+      border-left: 4px solid var(--amber);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input[type="date"],
+    .field input[type="text"],
+    .field select {
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">€</div>
+      <div>
+        <h1>Finanz-, Auslandssemester- &amp; Urlaubsplaner</h1>
+        <p>Vermögensstichtage, HUFS Seoul Budget &amp; Urlaubs-Puffer im Überblick</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="exportBackup()">⬇ JSON-Backup</button>
+      <label class="btn" style="cursor:pointer;">
+        ⬆ JSON-Import
+        <input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+      </label>
+      <button class="btn btn-danger-soft" onclick="resetAllData()">↺ Standardwerte</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 4 Top KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Aktuelles Vermögen</div>
+      <div class="kpi-value" id="kpiWealth">15.509,50 €</div>
+      <div class="kpi-sub">
+        <span id="kpiWealthDate">Stand: 20.12.2026</span>
+        <span class="pill pill-green" id="kpiWealthDiff">+191,50 €</span>
+      </div>
+    </div>
+
+    <div class="kpi-card kpi-abroad">
+      <div class="kpi-label">Eigenanteil Auslandssemester</div>
+      <div class="kpi-value" id="kpiAbroad">4.815,00 €</div>
+      <div class="kpi-sub" id="kpiAbroadSub">Hankuk University (HUFS)</div>
+    </div>
+
+    <div class="kpi-card kpi-vacation">
+      <div class="kpi-label">Eingeplante Urlaube</div>
+      <div class="kpi-value" id="kpiVacation">1.177,00 €</div>
+      <div class="kpi-sub" id="kpiVacationSub">1 aktiver Trip eingerechnet</div>
+    </div>
+
+    <div class="kpi-card kpi-buffer">
+      <div class="kpi-label">Freier Rest-Puffer</div>
+      <div class="kpi-value" id="kpiBuffer">9.517,50 €</div>
+      <div class="kpi-sub">
+        <span class="pill pill-green" id="kpiBufferBadge">Gedeckt</span>
+        <span>Nach Ausland &amp; Urlauben</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Tabs -->
+  <nav class="tabs-bar">
+    <button class="tab-btn" id="tabBtn-abroad" onclick="switchTab('abroad')">🎓 1. Auslandssemester-Vergleich</button>
+    <button class="tab-btn active" id="tabBtn-wealth" onclick="switchTab('wealth')">💰 2. Vermögen &amp; Konten (Gehalt)</button>
+    <button class="tab-btn" id="tabBtn-vacation" onclick="switchTab('vacation')">✈️ 3. Urlaubsrechner &amp; Trips</button>
+  </nav>
+
+  <!-- TAB 1: Auslandssemester-Vergleich -->
+  <section class="tab-panel" id="tab-abroad">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">🇰🇷 Option A: Hankuk University (HUFS Seoul)</div>
+        <div class="card-sub">WiSe 2027/28 (ca. 4–5 Monate) • Aktiv für Rest-Puffer-Berechnung</div>
+        <div style="margin-top:14px;" id="hufsCostList"></div>
+        <div style="margin-top:14px; padding-top:12px; border-top:2px solid var(--border); display:flex; justify-content:space-between; font-weight:800; font-size:0.96rem;">
+          <span>Verbleibender Eigenanteil (HUFS):</span>
+          <span id="hufsNetTotal" style="color:var(--primary);">4.815,00 €</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🇩🇪 Vergleich: Reguläres Semester (JLU Gießen / Pendeln)</div>
+        <div class="card-sub">Kostenvergleich für denselben Zeitraum (4–5 Monate)</div>
+        <div style="margin-top:14px;" id="homeCostList"></div>
+        <div style="margin-top:14px; padding-top:12px; border-top:2px solid var(--border); display:flex; justify-content:space-between; font-weight:800; font-size:0.96rem;">
+          <span>Gesamtkosten Heimatsemester:</span>
+          <span id="homeNetTotal">2.250,00 €</span>
+        </div>
+        <div style="margin-top:12px; padding:10px 12px; border-radius:8px; background:var(--blue-soft); color:#1e3a8a; font-size:0.82rem; font-weight:600;" id="abroadDiffNote">
+          Mehrkosten Auslandssemester gegenüber Heimatsemester: +2.565,00 €
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Vermögen & Konten (Gehalt) -->
+  <section class="tab-panel active" id="tab-wealth">
+    <div class="wealth-grid">
+
+      <!-- Left: Snapshot Table -->
+      <div class="card">
+        <div class="card-title">Konten &amp; Vermögensstichtage (Gehalt.xlsx)</div>
+        <div class="card-sub">
+          Klicke auf einen Betrag, um ihn anzupassen. Bei <strong>„Papa“</strong>: <strong>+</strong> = er schuldet dir Geld, <strong>−</strong> = Forderung gegen dich (du schuldest ihm Geld).
+        </div>
+
+        <div class="toolbar-row">
+          <button class="btn btn-primary" onclick="openAddStichtagModal()">+ Stichtag</button>
+          <button class="btn" onclick="openAddAccountModal()">+ Konto</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="wealthTableHead"></thead>
+            <tbody id="wealthTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Chart & Structure -->
+      <div class="card">
+        <div class="card-title">Vermögensentwicklung &amp; Struktur</div>
+        <div class="card-sub">Verlauf über alle erfassten Stichtage</div>
+
+        <div id="wealthChartWrap" style="margin-top:14px;"></div>
+
+        <div class="struct-grid">
+          <div class="struct-box">
+            <div class="struct-label">Liquide (Bank/Bar)</div>
+            <div class="struct-val" id="structLiquid">9.380,00 €</div>
+          </div>
+          <div class="struct-box">
+            <div class="struct-label">Investiert (Trade/Invest)</div>
+            <div class="struct-val" id="structInvest">6.050,00 €</div>
+          </div>
+          <div class="struct-box">
+            <div class="struct-label">Sonstige (Papa/Offen)</div>
+            <div class="struct-val" id="structOther">79,50 €</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB 3: Urlaubsrechner & Trips -->
+  <section class="tab-panel" id="tab-vacation">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <div>
+          <div class="card-title">Geplante Reisen &amp; Urlaubs-Budgets</div>
+          <div class="card-sub">Aktive Trips werden automatisch vom Rest-Puffer abgezogen</div>
+        </div>
+        <button class="btn btn-primary" onclick="addTrip()">+ Neuen Trip anlegen</button>
+      </div>
+      <div id="tripsContainer"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Modal: Add / Edit Stichtag -->
+<div class="modal-backdrop" id="stichtagModal" onclick="if(event.target===this) closeStichtagModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-size:1rem; font-weight:800;" id="stichtagModalTitle">Neuen Stichtag hinzufügen</h3>
+      <button class="btn btn-xs" onclick="closeStichtagModal()">✕</button>
+    </div>
+    <input type="hidden" id="editStichtagId" value="" />
+    <div class="field">
+      <label>Datum des Stichtags (wird chronologisch hinten eingereiht)</label>
+      <input type="date" id="stichtagDateInput" />
+    </div>
+    <div class="field" id="copyModeField">
+      <label>Startwerte für den neuen Stichtag</label>
+      <select id="stichtagCopyMode">
+        <option value="last">Werte vom letzten Stichtag übernehmen (empfohlen)</option>
+        <option value="zero">Alle Konten mit 0,00 € starten</option>
+      </select>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn" onclick="closeStichtagModal()">Abbrechen</button>
+      <button class="btn btn-primary" onclick="confirmStichtagModal()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Account -->
+<div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeAccountModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-size:1rem; font-weight:800;">Neues Konto / Position hinzufügen</h3>
+      <button class="btn btn-xs" onclick="closeAccountModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Bezeichnung (z. B. Tagesgeld, PayPal, Kreditkarte)</label>
+      <input type="text" id="newAccountName" placeholder="Name eingeben..." />
+    </div>
+    <div class="field">
+      <label>Kategorie für Struktur-Übersicht</label>
+      <select id="newAccountCategory">
+        <option value="liquid">Liquide (Bank / Bar / Tagesgeld)</option>
+        <option value="invest">Investiert (Trade / Invest / ETF / Bauspar)</option>
+        <option value="other">Sonstige / Forderungen &amp; Schulden (Papa / Offen)</option>
+      </select>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn" onclick="closeAccountModal()">Abbrechen</button>
+      <button class="btn btn-primary" onclick="confirmAddAccount()">Hinzufügen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Gespeichert</div>
+
+<script>
+  const STORAGE_KEY = "vithusan_finanz_ausland_urlaub_v3";
+
+  const DEFAULT_STATE = {
+    accounts: [
+      { id: "acc_bank", name: "Bank", category: "liquid", removable: false },
+      { id: "acc_trade", name: "Trade", category: "invest", removable: false },
+      { id: "acc_invest", name: "Invest", category: "invest", removable: false },
+      { id: "acc_bar", name: "Bar", category: "liquid", removable: false },
+      { id: "acc_papa", name: "Papa", category: "other", removable: false, isPapa: true },
+      { id: "acc_bauspar", name: "Bauspar", category: "invest", removable: true }
+    ],
+    snapshots: [
+      {
+        id: "snap_1",
+        date: "2026-11-10",
+        values: {
+          acc_bank: 9200,
+          acc_trade: 1500,
+          acc_invest: 4500,
+          acc_bar: 30,
+          acc_papa: 88,
+          acc_bauspar: 0
+        }
+      },
+      {
+        id: "snap_2",
+        date: "2026-12-20",
+        values: {
+          acc_bank: 9350,
+          acc_trade: 1750,
+          acc_invest: 4300,
+          acc_bar: 30,
+          acc_papa: 79.5,
+          acc_bauspar: 0
+        }
+      }
+    ],
+    abroad: {
+      hufsItems: [
+        { id: "h1", label: "Programm- & Studiengebühren (HUFS / World of Students)", amount: 2450 },
+        { id: "h2", label: "Hin- & Rückflug Frankfurt – Seoul (z. B. Air China)", amount: 820 },
+        { id: "h3", label: "Unterkunft / Wohnheim Seoul (4,5 Monate)", amount: 1650 },
+        { id: "h4", label: "Lebenshaltung, Verpflegung & Nahverkehr Seoul", amount: 1850 },
+        { id: "h5", label: "Auslandskrankenversicherung, Visum & Puffer", amount: 445 },
+        { id: "h6", label: "Abzüglich Förderung / Auslands-BAföG / Zuschuss", amount: -2400 }
+      ],
+      homeItems: [
+        { id: "m1", label: "Semesterbeitrag JLU Gießen", amount: 350 },
+        { id: "m2", label: "Wohnen / Haushaltsbeitrag Kronberg (4,5 Monate)", amount: 900 },
+        { id: "m3", label: "Lebenshaltung & Freizeit (4,5 Monate)", amount: 1000 }
+      ]
+    },
+    trips: [
+      {
+        id: "trip_srilanka",
+        title: "Sri Lanka Rundreise (Mai 2027)",
+        active: true,
+        flights: 680,
+        hotel: 240,
+        food: 157,
+        activities: 100
+      }
+    ]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.accounts) && Array.isArray(parsed.snapshots)) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
+  let state = loadState();
+
+  function saveState(notify = false) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    if (notify) showToast("Gespeichert");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  /* Formatting & Parsing Helpers */
+  function formatEUR(num) {
+    const val = Number(num) || 0;
+    return val.toLocaleString("de-DE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + " €";
+  }
+
+  function formatInputNum(num) {
+    const val = Number(num);
+    if (isNaN(val) || val === 0) return "0";
+    // Keep clean decimals without trailing .00 unless needed, or German comma
+    const str = Number.isInteger(val) ? String(val) : String(val).replace(".", ",");
+    return str;
+  }
+
+  function parseFlexibleNumber(raw) {
+    if (typeof raw === "number") return isNaN(raw) ? 0 : raw;
+    if (!raw) return 0;
+    let s = String(raw).trim().replace(/\s+/g, "").replace(/€/g, "");
+    if (s === "" || s === "-" || s === "+" || s === "," || s === ".") return 0;
+    // Handle German format like 1.250,50 or -79,50
+    if (s.includes(",") && s.includes(".")) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else {
+        s = s.replace(/,/g, "");
+      }
+    } else if (s.includes(",")) {
+      s = s.replace(",", ".");
+    }
+    const n = parseFloat(s);
+    return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+  }
+
+  function formatDateDE(iso) {
+    if (!iso || !iso.includes("-")) return iso || "";
+    const [y, m, d] = iso.split("-");
+    return `${d}.${m}.${y}`;
+  }
+
+  function isoToTimestamp(iso) {
+    if (!iso || !iso.includes("-")) return 0;
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d, 12, 0, 0).getTime();
+  }
+
+  function addDaysToISO(iso, daysToAdd) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + daysToAdd, 12, 0, 0);
+    const yy = dt.getFullYear();
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    const dd = String(dt.getDate()).padStart(2, "0");
+    return `${yy}-${mm}-${dd}`;
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    const yy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return `${yy}-${mm}-${dd}`;
+  }
+
+  function sortSnapshotsChronologically() {
+    // Stable sort by actual timestamp so earlier dates are left, newer dates are right,
+    // and newly added snapshots with the same date stay at the end (rightmost).
+    state.snapshots = state.snapshots
+      .map((snap, idx) => ({ snap, idx }))
+      .sort((a, b) => {
+        const ta = isoToTimestamp(a.snap.date);
+        const tb = isoToTimestamp(b.snap.date);
+        if (ta !== tb) return ta - tb;
+        return a.idx - b.idx;
+      })
+      .map(item => item.snap);
+  }
+
+  /* Calculations */
+  function getSnapshotTotal(snap) {
+    return state.accounts.reduce((sum, acc) => {
+      return sum + (Number(snap.values[acc.id]) || 0);
+    }, 0);
+  }
+
+  function getHufsTotal() {
+    return state.abroad.hufsItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  }
+
+  function getHomeTotal() {
+    return state.abroad.homeItems.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  }
+
+  function getActiveTripsTotal() {
+    return state.trips
+      .filter(t => t.active)
+      .reduce((sum, t) => sum + (Number(t.flights) || 0) + (Number(t.hotel) || 0) + (Number(t.food) || 0) + (Number(t.activities) || 0), 0);
+  }
+
+  /* Tab Switching */
+  function switchTab(tabName) {
+    ["abroad", "wealth", "vacation"].forEach(name => {
+      document.getElementById(`tabBtn-${name}`).classList.toggle("active", name === tabName);
+      document.getElementById(`tab-${name}`).classList.toggle("active", name === tabName);
+    });
+  }
+
+  /* Update KPIs, Totals Row, Structure & Chart (without destroying active inputs!) */
+  function updateLiveSummary() {
+    sortSnapshotsChronologically();
+
+    // Update each snapshot column total cell in place
+    state.snapshots.forEach(snap => {
+      const cell = document.getElementById(`total_cell_${snap.id}`);
+      if (cell) {
+        cell.textContent = formatEUR(getSnapshotTotal(snap));
+      }
+    });
+
+    const latestSnap = state.snapshots[state.snapshots.length - 1];
+    const prevSnap = state.snapshots.length >= 2 ? state.snapshots[state.snapshots.length - 2] : null;
+
+    const currentWealth = latestSnap ? getSnapshotTotal(latestSnap) : 0;
+    const prevWealth = prevSnap ? getSnapshotTotal(prevSnap) : currentWealth;
+    const diff = currentWealth - prevWealth;
+
+    document.getElementById("kpiWealth").textContent = formatEUR(currentWealth);
+    document.getElementById("kpiWealthDate").textContent = latestSnap
+      ? `Stand: ${formatDateDE(latestSnap.date)}`
+      : "Kein Stichtag";
+
+    const diffPill = document.getElementById("kpiWealthDiff");
+    if (prevSnap) {
+      const sign = diff >= 0 ? "+" : "";
+      diffPill.textContent = `${sign}${formatEUR(diff)}`;
+      diffPill.className = "pill " + (diff >= 0 ? "pill-green" : "pill-red");
+      diffPill.style.display = "inline-flex";
+    } else {
+      diffPill.style.display = "none";
+    }
+
+    const abroadCost = getHufsTotal();
+    const vacationCost = getActiveTripsTotal();
+    const activeTripCount = state.trips.filter(t => t.active).length;
+    const buffer = currentWealth - abroadCost - vacationCost;
+
+    document.getElementById("kpiAbroad").textContent = formatEUR(abroadCost);
+    document.getElementById("kpiVacation").textContent = formatEUR(vacationCost);
+    document.getElementById("kpiVacationSub").textContent =
+      `${activeTripCount} aktive${activeTripCount === 1 ? "r Trip" : " Trips"} eingerechnet`;
+
+    document.getElementById("kpiBuffer").textContent = formatEUR(buffer);
+    const bufBadge = document.getElementById("kpiBufferBadge");
+    if (buffer >= 0) {
+      bufBadge.textContent = "Gedeckt";
+      bufBadge.className = "pill pill-green";
+    } else {
+      bufBadge.textContent = "Unterdeckung";
+      bufBadge.className = "pill pill-red";
+    }
+
+    // Structure Breakdown for Latest Snapshot
+    let liquid = 0, invest = 0, other = 0;
+    if (latestSnap) {
+      state.accounts.forEach(acc => {
+        const v = Number(latestSnap.values[acc.id]) || 0;
+        if (acc.category === "liquid") liquid += v;
+        else if (acc.category === "invest") invest += v;
+        else other += v;
+      });
+    }
+    document.getElementById("structLiquid").textContent = formatEUR(liquid);
+    document.getElementById("structInvest").textContent = formatEUR(invest);
+    const otherEl = document.getElementById("structOther");
+    otherEl.textContent = formatEUR(other);
+    otherEl.style.color = other < 0 ? "var(--danger)" : "var(--text)";
+
+    renderChart();
+  }
+
+  /* Render Wealth Table */
+  function renderWealthTable() {
+    sortSnapshotsChronologically();
+    const thead = document.getElementById("wealthTableHead");
+    const tbody = document.getElementById("wealthTableBody");
+
+    thead.innerHTML = `
+      <tr>
+        <th>KONTO / POSITION</th>
+        ${state.snapshots.map(snap => `
+          <th>
+            <div class="stichtag-header-box">
+              <button class="stichtag-date-btn" onclick="openEditStichtagModal('${snap.id}')" title="Datum bearbeiten">
+                ${formatDateDE(snap.date)}
+              </button>
+              ${state.snapshots.length > 1
+                ? `<button class="btn btn-danger-soft btn-xs" onclick="deleteSnapshot('${snap.id}')">Löschen</button>`
+                : ""}
+            </div>
+          </th>
+        `).join("")}
+      </tr>
+    `;
+
+    const rowsHtml = state.accounts.map(acc => {
+      const isPapa = acc.isPapa || acc.id === "acc_papa" || acc.name.toLowerCase().includes("papa");
+      return `
+        <tr>
+          <td>
+            <div class="account-cell">
+              <span>${acc.name}</span>
+              ${acc.removable
+                ? `<button class="del-acc-btn" onclick="deleteAccount('${acc.id}')" title="Konto entfernen">×</button>`
+                : ""}
+            </div>
+            ${isPapa ? `<span class="papa-hint">+ = gibt dir Geld | − = Forderung</span>` : ""}
+          </td>
+          ${state.snapshots.map(snap => {
+            const val = Number(snap.values[acc.id]) || 0;
+            const inputId = `inp_${snap.id}_${acc.id}`;
+            const signBtnId = `sgn_${snap.id}_${acc.id}`;
+            const negCls = val < 0 ? "neg-val" : (isPapa && val > 0 ? "pos-papa" : "");
+            const sgnCls = val < 0 ? "is-neg" : (val > 0 && isPapa ? "is-pos" : "");
+            const sgnTxt = val < 0 ? "−" : "+";
+            return `
+              <td class="val-cell">
+                <div class="val-input-wrap">
+                  ${isPapa ? `
+                    <button type="button" id="${signBtnId}" class="sign-toggle-btn ${sgnCls}"
+                      onclick="toggleValueSign('${snap.id}', '${acc.id}')"
+                      title="Vorzeichen wechseln (+ er gibt dir Geld / − Forderung an dich)">${sgnTxt}</button>
+                  ` : ""}
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    id="${inputId}"
+                    class="amount-input ${negCls}"
+                    value="${formatInputNum(val)}"
+                    oninput="handleAmountInput('${snap.id}', '${acc.id}', this)"
+                    onblur="commitAmountInput('${snap.id}', '${acc.id}', this)"
+                    onkeydown="if(event.key==='Enter'){this.blur();}"
+                  />
+                </div>
+              </td>
+            `;
+          }).join("")}
+        </tr>
+      `;
+    }).join("");
+
+    const totalRowHtml = `
+      <tr class="total-row">
+        <td>Gesamtvermögen</td>
+        ${state.snapshots.map(snap => `
+          <td class="val-cell" id="total_cell_${snap.id}">${formatEUR(getSnapshotTotal(snap))}</td>
+        `).join("")}
+      </tr>
+    `;
+
+    tbody.innerHTML = rowsHtml + totalRowHtml;
+  }
+
+  function handleAmountInput(snapId, accId, inputEl) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+
+    const raw = inputEl.value;
+    const parsed = parseFlexibleNumber(raw);
+    snap.values[accId] = parsed;
+
+    // Update styling live without replacing inputEl.value (so user can type '-' or ',' freely!)
+    const isNeg = raw.trim().startsWith("-") || parsed < 0;
+    const acc = state.accounts.find(a => a.id === accId);
+    const isPapa = acc && (acc.isPapa || acc.id === "acc_papa" || acc.name.toLowerCase().includes("papa"));
+
+    inputEl.classList.toggle("neg-val", isNeg);
+    inputEl.classList.toggle("pos-papa", Boolean(isPapa && parsed > 0));
+
+    const signBtn = document.getElementById(`sgn_${snapId}_${accId}`);
+    if (signBtn) {
+      signBtn.textContent = isNeg ? "−" : "+";
+      signBtn.classList.toggle("is-neg", isNeg);
+      signBtn.classList.toggle("is-pos", !isNeg && parsed > 0);
+    }
+
+    saveState(false);
+    updateLiveSummary();
+  }
+
+  function commitAmountInput(snapId, accId, inputEl) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    const parsed = parseFlexibleNumber(inputEl.value);
+    snap.values[accId] = parsed;
+    inputEl.value = formatInputNum(parsed);
+    handleAmountInput(snapId, accId, inputEl);
+    saveState(true);
+  }
+
+  function toggleValueSign(snapId, accId) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    const current = Number(snap.values[accId]) || 0;
+    const flipped = current === 0 ? 0 : -current;
+    snap.values[accId] = flipped;
+    const inputEl = document.getElementById(`inp_${snapId}_${accId}`);
+    if (inputEl) {
+      inputEl.value = current === 0 ? "-" : formatInputNum(flipped);
+      if (current === 0) inputEl.focus();
+      handleAmountInput(snapId, accId, inputEl);
+    }
+    saveState(true);
+  }
+
+  /* Stichtag Modal (Add & Edit) */
+  function openAddStichtagModal() {
+    sortSnapshotsChronologically();
+    const lastSnap = state.snapshots[state.snapshots.length - 1];
+    const today = getTodayISO();
+    // Default to a date strictly AFTER the last existing Stichtag so it lands at the right end!
+    let suggestedDate = today;
+    if (lastSnap && isoToTimestamp(today) <= isoToTimestamp(lastSnap.date)) {
+      suggestedDate = addDaysToISO(lastSnap.date, 1);
+    }
+
+    document.getElementById("stichtagModalTitle").textContent = "Neuen Stichtag hinzufügen";
+    document.getElementById("editStichtagId").value = "";
+    document.getElementById("stichtagDateInput").value = suggestedDate;
+    document.getElementById("copyModeField").style.display = "flex";
+    document.getElementById("stichtagModal").classList.add("open");
+  }
+
+  function openEditStichtagModal(snapId) {
+    const snap = state.snapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    document.getElementById("stichtagModalTitle").textContent = "Stichtag-Datum ändern";
+    document.getElementById("editStichtagId").value = snap.id;
+    document.getElementById("stichtagDateInput").value = snap.date;
+    document.getElementById("copyModeField").style.display = "none";
+    document.getElementById("stichtagModal").classList.add("open");
+  }
+
+  function closeStichtagModal() {
+    document.getElementById("stichtagModal").classList.remove("open");
+  }
+
+  function confirmStichtagModal() {
+    const dateVal = document.getElementById("stichtagDateInput").value;
+    if (!dateVal) {
+      alert("Bitte ein gültiges Datum wählen.");
+      return;
+    }
+
+    const editId = document.getElementById("editStichtagId").value;
+    if (editId) {
+      const snap = state.snapshots.find(s => s.id === editId);
+      if (snap) snap.date = dateVal;
+    } else {
+      sortSnapshotsChronologically();
+      const lastSnap = state.snapshots[state.snapshots.length - 1];
+      const copyMode = document.getElementById("stichtagCopyMode").value;
+      const newValues = {};
+      state.accounts.forEach(acc => {
+        if (copyMode === "last" && lastSnap) {
+          newValues[acc.id] = Number(lastSnap.values[acc.id]) || 0;
+        } else {
+          newValues[acc.id] = 0;
+        }
+      });
+      state.snapshots.push({
+        id: "snap_" + Date.now(),
+        date: dateVal,
+        values: newValues
+      });
+    }
+
+    closeStichtagModal();
+    sortSnapshotsChronologically();
+    saveState(true);
+    renderWealthTable();
+    updateLiveSummary();
+  }
+
+  function deleteSnapshot(snapId) {
+    if (state.snapshots.length <= 1) {
+      alert("Mindestens ein Stichtag muss erhalten bleiben.");
+      return;
+    }
+    if (!confirm("Diesen Stichtag wirklich löschen?")) return;
+    state.snapshots = state.snapshots.filter(s => s.id !== snapId);
+    saveState(true);
+    renderWealthTable();
+    updateLiveSummary();
+  }
+
+  /* Account Modal */
+  function openAddAccountModal() {
+    document.getElementById("newAccountName").value = "";
+    document.getElementById("newAccountCategory").value = "liquid";
+    document.getElementById("accountModal").classList.add("open");
+    setTimeout(() => document.getElementById("newAccountName").focus(), 40);
+  }
+
+  function closeAccountModal() {
+    document.getElementById("accountModal").classList.remove("open");
+  }
+
+  function confirmAddAccount() {
+    const name = document.getElementById("newAccountName").value.trim();
+    if (!name) {
+      alert("Bitte einen Kontonamen eingeben.");
+      return;
+    }
+    const category = document.getElementById("newAccountCategory").value;
+    const id = "acc_" + Date.now();
+    state.accounts.push({
+      id,
+      name,
+      category,
+      removable: true,
+      isPapa: category === "other"
+    });
+    state.snapshots.forEach(snap => {
+      snap.values[id] = 0;
+    });
+    closeAccountModal();
+    saveState(true);
+    renderWealthTable();
+    updateLiveSummary();
+  }
+
+  function deleteAccount(accId) {
+    if (!confirm("Dieses Konto wirklich aus allen Stichtagen entfernen?")) return;
+    state.accounts = state.accounts.filter(a => a.id !== accId);
+    state.snapshots.forEach(snap => {
+      delete snap.values[accId];
+    });
+    saveState(true);
+    renderWealthTable();
+    updateLiveSummary();
+  }
+
+  /* SVG Chart with generous left/right padding so labels never clip */
+  function renderChart() {
+    const wrap = document.getElementById("wealthChartWrap");
+    if (!state.snapshots.length) {
+      wrap.innerHTML = "";
+      return;
+    }
+
+    const pointsData = state.snapshots.map(s => ({
+      date: formatDateDE(s.date),
+      total: getSnapshotTotal(s)
+    }));
+
+    const W = 520;
+    const H = 195;
+    const padL = 64;
+    const padR = 64;
+    const padT = 28;
+    const padB = 34;
+
+    const vals = pointsData.map(p => p.total);
+    let minV = Math.min(...vals);
+    let maxV = Math.max(...vals);
+    if (minV === maxV) {
+      minV = minV - 500;
+      maxV = maxV + 500;
+    } else {
+      const span = maxV - minV;
+      minV = minV - span * 0.25;
+      maxV = maxV + span * 0.25;
+    }
+
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const coords = pointsData.map((p, i) => {
+      const x = pointsData.length === 1
+        ? padL + plotW / 2
+        : padL + (i / (pointsData.length - 1)) * plotW;
+      const ratio = (p.total - minV) / (maxV - minV);
+      const y = padT + plotH - ratio * plotH;
+      return { ...p, x, y };
+    });
+
+    const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+    const areaPts = `${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${linePts} ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; overflow:visible;">
+        <defs>
+          <linearGradient id="wealthGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f766e" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#0f766e" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-width="1" />
+
+        ${coords.length > 1 ? `
+          <polygon points="${areaPts}" fill="url(#wealthGrad)" />
+          <polyline points="${linePts}" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        ` : ""}
+
+        ${coords.map((c, idx) => {
+          const anchor = idx === 0 && coords.length > 1 ? "start" : (idx === coords.length - 1 && coords.length > 1 ? "end" : "middle");
+          const dx = idx === 0 && coords.length > 1 ? -6 : (idx === coords.length - 1 && coords.length > 1 ? 6 : 0);
+          return `
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />
+            <text x="${(c.x + dx).toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#0f172a">
+              ${formatEUR(c.total)}
+            </text>
+            <text x="${c.x.toFixed(1)}" y="${(padT + plotH + 20).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#64748b">
+              ${c.date}
+            </text>
+          `;
+        }).join("")}
+      </svg>
+    `;
+  }
+
+  /* Render Tab 1: Abroad Comparison */
+  function renderAbroadTab() {
+    const hufsWrap = document.getElementById("hufsCostList");
+    hufsWrap.innerHTML = state.abroad.hufsItems.map((item, idx) => `
+      <div class="cost-row">
+        <span>${item.label}</span>
+        <input type="text" inputmode="decimal" value="${formatInputNum(item.amount)}"
+          onchange="updateAbroadItem('hufsItems', ${idx}, this)" />
+      </div>
+    `).join("");
+
+    const homeWrap = document.getElementById("homeCostList");
+    homeWrap.innerHTML = state.abroad.homeItems.map((item, idx) => `
+      <div class="cost-row">
+        <span>${item.label}</span>
+        <input type="text" inputmode="decimal" value="${formatInputNum(item.amount)}"
+          onchange="updateAbroadItem('homeItems', ${idx}, this)" />
+      </div>
+    `).join("");
+
+    const hufsTotal = getHufsTotal();
+    const homeTotal = getHomeTotal();
+    const diff = hufsTotal - homeTotal;
+    document.getElementById("hufsNetTotal").textContent = formatEUR(hufsTotal);
+    document.getElementById("homeNetTotal").textContent = formatEUR(homeTotal);
+    document.getElementById("abroadDiffNote").textContent =
+      `Mehrkosten Auslandssemester gegenüber Heimatsemester: ${diff >= 0 ? "+" : ""}${formatEUR(diff)}`;
+  }
+
+  function updateAbroadItem(listKey, idx, el) {
+    const val = parseFlexibleNumber(el.value);
+    state.abroad[listKey][idx].amount = val;
+    el.value = formatInputNum(val);
+    saveState(true);
+    renderAbroadTab();
+    updateLiveSummary();
+  }
+
+  /* Render Tab 3: Vacation Trips */
+  function renderTripsTab() {
+    const wrap = document.getElementById("tripsContainer");
+    if (!state.trips.length) {
+      wrap.innerHTML = `<p style="color:var(--text-light); font-size:0.86rem;">Noch keine Reisen eingetragen.</p>`;
+      return;
+    }
+
+    wrap.innerHTML = state.trips.map((t, idx) => {
+      const sum = (Number(t.flights) || 0) + (Number(t.hotel) || 0) + (Number(t.food) || 0) + (Number(t.activities) || 0);
+      return `
+        <div class="trip-card ${t.active ? "active-trip" : ""}">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <label style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.95rem; cursor:pointer;">
+              <input type="checkbox" ${t.active ? "checked" : ""} onchange="toggleTripActive(${idx})" style="width:17px; height:17px; accent-color:var(--primary);" />
+              <span>${t.title}</span>
+            </label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="pill ${t.active ? "pill-amber" : "pill-teal"}">${formatEUR(sum)}</span>
+              <button class="btn btn-danger-soft btn-xs" onclick="deleteTrip(${idx})">Löschen</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px;">
+            <div class="field" style="margin:0;">
+              <label>Flüge / Anreise (€)</label>
+              <input type="text" inputmode="decimal" value="${formatInputNum(t.flights)}" onchange="updateTripField(${idx}, 'flights', this)" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Unterkunft / Hotel (€)</label>
+              <input type="text" inputmode="decimal" value="${formatInputNum(t.hotel)}" onchange="updateTripField(${idx}, 'hotel', this)" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Verpflegung (€)</label>
+              <input type="text" inputmode="decimal" value="${formatInputNum(t.food)}" onchange="updateTripField(${idx}, 'food', this)" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Aktivitäten &amp; Transport (€)</label>
+              <input type="text" inputmode="decimal" value="${formatInputNum(t.activities)}" onchange="updateTripField(${idx}, 'activities', this)" />
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function addTrip() {
+    const title = prompt("Name des Trips (z. B. Griechenland August 2027):");
+    if (!title || !title.trim()) return;
+    state.trips.push({
+      id: "trip_" + Date.now(),
+      title: title.trim(),
+      active: true,
+      flights: 350,
+      hotel: 400,
+      food: 250,
+      activities: 150
+    });
+    saveState(true);
+    renderTripsTab();
+    updateLiveSummary();
+  }
+
+  function toggleTripActive(idx) {
+    state.trips[idx].active = !state.trips[idx].active;
+    saveState(true);
+    renderTripsTab();
+    updateLiveSummary();
+  }
+
+  function updateTripField(idx, field, el) {
+    const val = parseFlexibleNumber(el.value);
+    state.trips[idx][field] = val;
+    el.value = formatInputNum(val);
+    saveState(true);
+    renderTripsTab();
+    updateLiveSummary();
+  }
+
+  function deleteTrip(idx) {
+    if (!confirm("Diesen Trip wirklich löschen?")) return;
+    state.trips.splice(idx, 1);
+    saveState(true);
+    renderTripsTab();
+    updateLiveSummary();
+  }
+
+  /* Backup & Reset */
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "finanz_ausland_urlaub_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Backup heruntergeladen");
+  }
+
+  function importBackup(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || !Array.isArray(parsed.accounts) || !Array.isArray(parsed.snapshots)) {
+          throw new Error("Format");
+        }
+        state = parsed;
+        sortSnapshotsChronologically();
+        saveState(false);
+        renderAll();
+        showToast("Backup importiert");
+      } catch (err) {
+        alert("Ungültige JSON-Backup-Datei.");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  function resetAllData() {
+    if (!confirm("Wirklich alle Werte auf den Ausgangsstand zurücksetzen?")) return;
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    saveState(false);
+    renderAll();
+    showToast("Standardwerte wiederhergestellt");
+  }
+
+  function renderAll() {
+    renderWealthTable();
+    renderAbroadTab();
+    renderTripsTab();
+    updateLiveSummary();
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
